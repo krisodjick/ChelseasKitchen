@@ -20,14 +20,14 @@ main{max-width:900px;margin:auto;padding:30px 18px 70px}.card{background:white;b
   <div class="jackpot" id="total">$0</div>
   <div class="grow">CURRENT PRIZE VALUE • AND GROWING<br>VALEUR ACTUELLE DES PRIX • ET ÇA CONTINUE</div>
   <a id="enterTop" class="cta" href="https://square.link/u/L6C77TK6?src=sheet">ENTER THE RAFFLE / PARTICIPEZ AU TIRAGE — $10</a>
-  <div style="margin-top:14px;font-weight:800;letter-spacing:.03em">DRAW / TIRAGE : DECEMBER 11 / 11 DÉCEMBRE 2026 • KITIGAN ZIBI ANISHINABEG</div>
+  <div style="margin-top:14px;font-weight:800;letter-spacing:.03em">DRAW / TIRAGE : JANUARY 15 / 15 JANVIER 2027 • KITIGAN ZIBI ANISHINABEG</div>
 </section>
 <main>
   <section class="card entry">
     <h2>Every $10 = One Entry<br>Chaque tranche de 10 $ = une participation</h2>
     <p>Every additional $10 gives you one additional raffle entry.<br>Chaque tranche supplémentaire de 10 $ vous donne une participation supplémentaire.</p>
     <div class="grid"><div class="amount">$10<br>1 Entry / participation</div><div class="amount">$20<br>2 Entries / participations</div><div class="amount">$50<br>5 Entries / participations</div><div class="amount">$100<br>10 Entries / participations</div></div>
-    <p><strong>Draw / Tirage : <span id="drawDate"></span></strong></p>
+    <p><strong>Draw / Tirage : <span id="drawDate">January 15, 2027 / 15 janvier 2027</span></strong></p>
   </section>
   <section class="card" aria-labelledby="ctv-heading">
     <h2 id="ctv-heading">As Seen on CTV Your Morning Ottawa<br>Vu à CTV Your Morning Ottawa</h2>
@@ -36,13 +36,7 @@ main{max-width:900px;margin:auto;padding:30px 18px 70px}.card{background:white;b
     <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/kGB16o5qarg" title="Chelsea’s Kitchen and Restoring Algonquin Presence — CTV Your Morning Ottawa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     <p><a href="https://youtu.be/kGB16o5qarg" target="_blank" rel="noopener noreferrer">Watch on YouTube / Regarder sur YouTube ↗</a></p>
   </section>
-  <section class="card mystery">
-    <h2>🎁 Mystery Prize Draws / Tirages de prix mystères</h2>
-    <p><strong>Starting Friday, October 16, we’ll draw a mystery prize every second Friday!<br>À compter du vendredi 16 octobre, nous ferons tirer un prix mystère un vendredi sur deux!</strong></p>
-    <p>Enter the raffle and you could win along the way — while your entry stays in for the growing grand prize draw on December 11, 2026.<br>Participez au tirage et vous pourriez gagner en cours de route, tout en conservant votre participation au grand tirage du 11 décembre 2026.</p>
-    <div class="tagline">NEXT MYSTERY DRAW: NOVEMBER 13<br>PROCHAIN TIRAGE MYSTÈRE : 13 NOVEMBRE</div>
-  </section>
-  <section class="card">
+  
     <h2>What You Can Win / Ce que vous pouvez gagner</h2>
     <div id="prizes"></div>
     <p><strong>Total current value / Valeur totale actuelle : <span id="totalInline">$0</span></strong></p>
@@ -63,14 +57,14 @@ main{max-width:900px;margin:auto;padding:30px 18px 70px}.card{background:white;b
     <a id="contact" class="cta" href="mailto:kris@chelseaskitchen.ca?subject=Growing%20Prize%20Raffle%20-%20Prize%20Contribution">CONTRIBUTE A PRIZE / CONTRIBUER UN PRIX</a>
   </section>
 </main>
-<footer>Restoring Algonquin Presence • Draw December 11, 2026 • Tirage le 11 décembre 2026</footer>
+<footer>Restoring Algonquin Presence • Draw January 15, 2027 • Tirage le 15 janvier 2027</footer>
 <script>
 fetch('raffle-data.json?ts='+Date.now()).then(r=>r.json()).then(data=>{
   const money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(n||0);
   const total=(data.prizes||[]).reduce((s,p)=>s+(Number(p.value)||0),0);
   document.getElementById('total').textContent=money(total);
   document.getElementById('totalInline').textContent=money(total);
-  document.getElementById('drawDate').textContent=data.drawDate;
+  document.getElementById('drawDate').textContent='January 15, 2027 / 15 janvier 2027';
   const box=document.getElementById('prizes'); box.innerHTML='';
   (data.prizes||[]).filter(p=>p.name && Number(p.value)>0).forEach(p=>{
     const el=document.createElement('div'); el.className='prize';
